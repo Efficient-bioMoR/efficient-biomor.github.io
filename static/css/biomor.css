@@ -304,3 +304,9 @@ table.res u { text-decoration-color: var(--teal); text-decoration-thickness: 2px
   .aaai-banner .aaai-word { display: none; }
   .aaai-banner .aaai-venue { font-size: 1rem; }
 }
+
+/* ---------- NSF logo in funding card ---------- */
+.funding-card { align-items: center; }
+.funding-card .nsf-logo { flex: 0 0 76px; display: block; }
+.funding-card .nsf-logo img { width: 76px; height: 76px; display: block; }
+@media (max-width: 768px) { .funding-card { align-items: flex-start; } }
