@@ -2,8 +2,8 @@
 
 Project page for **bioMoR: Biology-Guided Mixture-of-Recursions for Effective Genomic Learning**.
 
-> **Status:** preprint at [arXiv:2608.06727](https://arxiv.org/abs/2608.06727) (v1, 7 Aug 2026);
-> manuscript under review — not yet accepted or published.
+> **Status:** accepted to the AAAI-27 Main Technical Track and selected for an oral presentation.
+> Preprint: [arXiv:2608.06727](https://arxiv.org/abs/2608.06727) (v1, 7 Aug 2026).
 
 Static site built on the [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template)
 (adopted from [Nerfies](https://nerfies.github.io)), matching the styling of the
