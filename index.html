@@ -8,12 +8,12 @@
 <meta property="og:title" content="bioMoR: Biology-Guided Mixture-of-Recursions for Effective Genomic Learning"/>
 <meta property="og:description" content="Accepted at AAAI-27 for oral presentation. The first Mixture-of-Recursions framework for gene- and pathway-level omics learning. Biology guides embeddings, attention, and per-token recursion depth."/>
 <meta property="og:url" content="https://efficient-biomor.github.io/"/>
-<meta property="og:image" content="static/images/teaser.png" />
+<meta property="og:image" content="https://efficient-biomor.github.io/static/images/social_card.png" />
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:title" content="bioMoR: Biology-Guided Mixture-of-Recursions for Effective Genomic Learning">
 <meta name="twitter:description" content="Accepted at AAAI-27 for oral presentation. The first Mixture-of-Recursions framework for gene- and pathway-level omics learning. Biology guides embeddings, attention, and per-token recursion depth.">
-<meta name="twitter:image" content="static/images/teaser.png">
+<meta name="twitter:image" content="https://efficient-biomor.github.io/static/images/social_card.png">
 <meta name="twitter:card" content="summary_large_image">
 
 <!-- Google Scholar / citation metadata -->
@@ -29,25 +29,20 @@
 <meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2608.06727">
   <title>bioMoR: Biology-Guided Mixture-of-Recursions for Effective Genomic Learning</title>
   <link rel="canonical" href="https://efficient-biomor.github.io/">
-  <link rel="icon" type="image/x-icon" href="static/images/teaser.png">
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
   <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,600,700|Castoro&display=swap"
   rel="stylesheet">
 
   <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
   <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
   <link rel="stylesheet"
   href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="static/css/index.css">
-  <link rel="stylesheet" href="static/css/biomor.css?v=aaai27-nsf">
+  <link rel="stylesheet" href="static/css/biomor.css?v=aaai27-oral">
+  <link rel="stylesheet" href="static/css/figures.css?v=1">
 
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
   <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script src="static/js/bulma-carousel.min.js"></script>
-  <script src="static/js/bulma-slider.min.js"></script>
-  <script src="static/js/index.js"></script>
+  <script defer src="static/js/figures.js?v=1"></script>
 </head>
 <body>
 
@@ -77,13 +72,13 @@
     <div class="container is-max-desktop has-text-centered">
 
       <a class="aaai-banner" href="https://aaai.org/conference/aaai/aaai-27/" target="_blank" rel="noopener" aria-label="Accepted for oral presentation at AAAI-27, Main Technical Track">
-        <img class="aaai-mark" src="static/images/aaai27_mark_white.png" height="58" width="62" alt="AAAI-27 logo">
+        <img class="aaai-mark" src="static/images/logos/aaai27_mark_white.png" height="58" width="62" alt="AAAI-27 logo">
         <span class="aaai-text">
           <span class="aaai-kicker"><i class="fas fa-check-circle"></i> Accepted &middot; Oral presentation</span>
           <span class="aaai-venue">AAAI-27 &middot; Main Technical Track</span>
           <span class="aaai-where">Montréal, Canada &middot; February 16&ndash;23, 2027</span>
         </span>
-        <img class="aaai-word" src="static/images/aaai_wordmark_white.png" height="30" width="128" alt="Association for the Advancement of Artificial Intelligence">
+        <img class="aaai-word" src="static/images/logos/aaai_wordmark_white.png" height="30" width="128" alt="Association for the Advancement of Artificial Intelligence">
       </a>
 
       <div class="badge-row">
@@ -215,8 +210,11 @@
   <div class="container">
     <div class="sec-head"><span class="sec-kicker">Method</span><h2 class="title is-3">Overview of bioMoR</h2></div>
     <div class="fig-card">
-      <img class="w-100" src="static/images/overview.png" alt="bioMoR overview: genomic tokenization and three biology-injection sites in a weight-shared recursive Transformer">
+      <div class="ix" id="ix-overview"></div>
       <p class="description">Single-cell and multi-omics inputs are represented as gene or pathway tokens. Fixed biological knowledge is incorporated at three sites: <b>(1)</b> embedding smoothing refines related tokens, <b>(2)</b> biology-guided routing selects tokens for further computation, and <b>(3)</b> attention bias promotes interactions between biologically related tokens in the weight-shared recursive Transformer block. Because the block <i>f</i><sub>&theta;</sub> is reused, recursion depth adds computation but no parameters.</p>
+      <details class="paper-fig"><summary>Show the paper's Figure 1</summary>
+        <img class="w-100" loading="lazy" src="static/images/figures/overview.png" alt="bioMoR overview: genomic tokenization and three biology-injection sites in a weight-shared recursive Transformer">
+      </details>
     </div>
     <div class="sites"><div class="site"><div class="n">1</div><h3>Embedding smoothing</h3><p>Graph-based information sharing refines each gene or pathway token with its biological neighbors.</p></div><div class="site"><div class="n">2</div><h3>Biology-guided routing</h3><p>A graph-aware router uses neighborhood information to decide how many recursions each token gets.</p></div><div class="site"><div class="n">3</div><h3>Attention bias</h3><p>A structural bias steers self-attention toward biologically related tokens.</p></div></div>
   </div>
@@ -246,7 +244,12 @@
 <section class="section" id="results">
   <div class="container">
     <div class="sec-head"><span class="sec-kicker">Table 1</span><h2 class="title is-3">Main results: eight benchmarks, one protocol</h2></div>
-    <div class="res-wrap">
+    <div class="fig-card">
+      <div class="ix" id="ix-table1"></div>
+      <p class="description">Choose a metric and a dataset to compare the six models. Points are five-fold means and bars are &plusmn; 1 SD; the average has no bar. Filled points use expert-choice routing or no routing; open points use token-choice routing.</p>
+      <details class="paper-fig"><summary>Where these values come from</summary><p class="description">All values are those of Table 1, printed in full below.</p></details>
+    </div>
+    <div class="res-wrap" style="margin-top: 1.6rem;">
       <div class="table-container">
         <table class="table is-fullwidth is-narrow is-hoverable res">
               <thead>
@@ -338,18 +341,24 @@
   <div class="container">
     <div class="sec-head"><span class="sec-kicker">Baselines</span><h2 class="title is-3">Comparison with external baselines</h2></div>
     <div class="fig-card">
-      <img class="w-70" src="static/images/sota_compare.png" alt="Mean macro-F1 for bioMoR and external baselines on PANCANCER and Lung">
-      <p class="description">Mean macro-F1 &plusmn; SD for bioMoR and dataset-appropriate baselines on <b>(a)</b> pathway-based PANCANCER and <b>(b)</b> single-cell Lung under the matched five-fold evaluation setting. bioMoR obtains the highest mean macro-F1 in both panels: <b>0.86 &plusmn; 0.01</b> on PANCANCER versus 0.84 &plusmn; 0.01 for scBiGNN, and <b>0.80 &plusmn; 0.01</b> on Lung versus 0.78 &plusmn; 0.03 for TabNet. Baselines span Random Forest, Nearest-Centroid, scBiGNN, MOGONET, Pathformer, Geneformer, scGPT, and scTransformer-style models.</p>
+      <div class="ix" id="ix-sota"></div>
+      <p class="description">Mean macro-F1 &plusmn; SD for bioMoR and dataset-appropriate baselines on <b>(a)</b> pathway-based PAN-2M and <b>(b)</b> single-cell Lung under the matched five-fold evaluation setting. bioMoR obtains the highest mean macro-F1 in both panels: <b>0.86 &plusmn; 0.01</b> on PAN-2M versus 0.84 &plusmn; 0.01 for scBiGNN, and <b>0.80 &plusmn; 0.01</b> on Lung versus 0.78 &plusmn; 0.03 for TabNet. Each panel shows the six baselines suited to that data type.</p>
+      <details class="paper-fig"><summary>Show the paper's Figure 4 and the values</summary>
+        <img class="w-70" loading="lazy" src="static/images/figures/sota_compare.png" alt="Mean macro-F1 for bioMoR and external baselines on PAN-2M and Lung">
+      </details>
     </div>
-    <div class="takeaway"><span class="icon"><i class="fas fa-lightbulb"></i></span><span>bioMoR has the top mean macro-F1 on both PANCANCER and Lung against eight external baselines.</span></div>
+    <div class="takeaway"><span class="icon"><i class="fas fa-lightbulb"></i></span><span>bioMoR has the top mean macro-F1 on both PAN-2M and Lung, against six external baselines each.</span></div>
   </div>
 </section>
 <section class="section" id="survival">
   <div class="container">
     <div class="sec-head"><span class="sec-kicker">Survival</span><h2 class="title is-3">Beyond classification: survival prediction</h2></div>
     <div class="fig-card">
-      <img class="w-70" src="static/images/survival_cindex.png" alt="Fold-level C-index distributions on four TCGA cohorts">
-      <p class="description">Fold-level C-index distributions for the HNSC, UCEC, COAD, and KIRP TCGA cohorts; higher values indicate better concordance between predicted risk and observed survival outcomes. bioMoR-Expert and bioMoR-Token stay competitive with the Vanilla, Recursive, MoR-Expert, and MoR-Token baselines across all four cohorts, showing that biology-guided adaptive recursion transfers beyond classification to a time-to-event endpoint.</p>
+      <div class="ix" id="ix-survival"></div>
+      <p class="description">Fold-level C-index distributions for the HNSC, UCEC, COAD, and KIRP TCGA cohorts; higher values indicate better concordance between predicted risk and observed survival outcomes. Filled boxes use expert-choice routing or no routing; open boxes use token-choice routing. bioMoR-Expert and bioMoR-Token stay competitive with the Vanilla, Recursive, MoR-Expert, and MoR-Token baselines across all four cohorts, showing that biology-guided adaptive recursion transfers beyond classification to a time-to-event endpoint.</p>
+      <details class="paper-fig"><summary>Show the paper's Figure 2 and the values</summary>
+        <img class="w-70" loading="lazy" src="static/images/figures/survival_cindex.png" alt="Fold-level C-index distributions on four TCGA cohorts">
+      </details>
     </div>
     <div class="takeaway"><span class="icon"><i class="fas fa-lightbulb"></i></span><span>Biology-guided recursion carries over from classification to time-to-event prediction.</span></div>
   </div>
@@ -358,8 +367,11 @@
   <div class="container">
     <div class="sec-head"><span class="sec-kicker">Ablation</span><h2 class="title is-3">Which injection site matters?</h2></div>
     <div class="fig-card">
-      <img class="w-60" src="static/images/ablation_bar.png" alt="Injection-site ablation: macro-F1 with biological knowledge at embedding, attention, router, or all three sites">
-      <p class="description">Macro-F1 across Spleen, Segerstolpe, Xin, and Pancancer-3M with biological-knowledge injection at the embedding, attention-bias, router, or all three sites; all runs use expert-choice routing with <i>K</i>&nbsp;=&nbsp;4, and the inset shows average rank across datasets (1 is best). Injecting at <b>all three sites</b> achieves the highest macro-F1. Among single-site variants, embedding injection performs best, followed by router-only and then attention-bias-only &mdash; the three sites carry complementary information rather than duplicating one signal.</p>
+      <div class="ix" id="ix-ablation"></div>
+      <p class="description">Macro-F1 across Spleen, Segerstolpe, Xin, and PAN-3M with biological-knowledge injection at the embedding, attention-bias, router, or all three sites; all runs use expert-choice routing with <i>K</i>&nbsp;=&nbsp;4. Injecting at <b>all three sites</b> achieves the highest macro-F1. Among single-site variants, embedding injection performs best, and router-only and attention-bias-only tie on average rank. The three sites carry complementary information rather than duplicating one signal.</p>
+      <details class="paper-fig"><summary>Show the paper's Figure 5 and the values</summary>
+        <img class="w-60" loading="lazy" src="static/images/figures/ablation_bar.png" alt="Injection-site ablation: macro-F1 with biological knowledge at embedding, attention, router, or all three sites">
+      </details>
     </div>
     <div class="takeaway"><span class="icon"><i class="fas fa-lightbulb"></i></span><span>All three sites together beat any single site: the sites carry complementary information.</span></div>
   </div>
@@ -368,8 +380,11 @@
   <div class="container">
     <div class="sec-head"><span class="sec-kicker">Efficiency</span><h2 class="title is-3">Training and computational efficiency</h2></div>
     <div class="fig-card">
-      <img class="w-70" src="static/images/t_cell_efficiency.png" alt="T-cell training curves, checkpoint-selected accuracy, and macro-F1 versus FLOPs">
-      <p class="description">T-cell with expert-choice routing at <i>K</i>&nbsp;=&nbsp;4. <b>(a)</b> Training loss and <b>(b)</b> validation macro-F1 over epochs; bioMoR drops the loss fastest and reaches nearly 70% validation macro-F1 while the baselines stall near 40&ndash;50%. <b>(c)</b> Test macro-F1 and training epoch at checkpoints selected by lowest validation loss (&#9675;) or highest validation macro-F1 (&#9733;) &mdash; bioMoR wins under both rules (<b>69.9%</b>). <b>(d)</b> Test macro-F1 versus FLOPs for <i>K</i>&nbsp;=&nbsp;2,&nbsp;3,&nbsp;4 with bubble size proportional to parameter count; bioMoR holds 69&ndash;70% macro-F1 at every depth while using fewer FLOPs than Vanilla &mdash; <b>58% fewer at <i>K</i>&nbsp;=&nbsp;2</b>.</p>
+      <div class="ix" id="ix-efficiency"></div>
+      <p class="description">T-cell with expert-choice routing at <i>K</i>&nbsp;=&nbsp;4. <b>(a)</b> Training loss and <b>(b)</b> validation macro-F1 over epochs; bioMoR drops the loss fastest and reaches nearly 70% validation macro-F1 while the baselines stall near 40&ndash;50%. <b>(c)</b> Test macro-F1 and training epoch at checkpoints selected by lowest validation loss (&#9675;) or highest validation macro-F1 (&#9733;). bioMoR wins under both rules (<b>69.9%</b>). <b>(d)</b> Test macro-F1 versus FLOPs for <i>K</i>&nbsp;=&nbsp;2,&nbsp;3,&nbsp;4 with a larger bubble for Vanilla's 300K parameters than for the 75K of the others; bioMoR holds 69&ndash;70% macro-F1 at every depth while using fewer FLOPs than Vanilla: <b>58% fewer at <i>K</i>&nbsp;=&nbsp;2</b>. Panel (d) plots the values in the table below.</p>
+      <details class="paper-fig"><summary>Show the paper's Figure 6 and the values</summary>
+        <img class="w-70" loading="lazy" src="static/images/figures/t_cell_efficiency.png" alt="T-cell training curves, checkpoint-selected accuracy, and macro-F1 versus FLOPs">
+      </details>
     </div>
     <div class="takeaway"><span class="icon"><i class="fas fa-lightbulb"></i></span><span>About 70% macro-F1 at every depth, with 58% fewer FLOPs than Vanilla at K = 2.</span></div>
   </div>
@@ -404,7 +419,7 @@
               </tbody>
             </table>
       </div>
-      <p class="table-legend">T-cell macro-F1 across routing policies and recursion depths; each cell reports normalized FLOPs / macro-F1 (mean &plusmn; SD). Vanilla, Recursive, and biology-agnostic MoR stay far lower everywhere, while bioMoR stays high under both routing policies and at every depth. The main effect is the biological knowledge; routing policy and depth tune the accuracy&ndash;efficiency trade-off around it. The same holds as the marker budget grows from <i>M</i>&nbsp;=&nbsp;128 to 2048 (mean macro-F1 71.8&ndash;73.5) and as model width grows from <i>d</i>&nbsp;=&nbsp;96 to 352 (mean macro-F1 70.5&ndash;72.7).</p>
+      <p class="table-legend">T-cell macro-F1 across routing policies and recursion depths; each cell reports normalized FLOPs / macro-F1 (mean &plusmn; SD). Vanilla, Recursive, and biology-agnostic MoR stay far lower everywhere, while bioMoR stays high under both routing policies and at every depth. The main effect is the biological knowledge; routing policy and depth tune the accuracy&ndash;efficiency trade-off around it. The same holds as the marker budget grows from <i>M</i>&nbsp;=&nbsp;128 to 2048 (mean macro-F1 71.8&ndash;73.5) and as model width grows from <i>d</i>&nbsp;=&nbsp;96 to 352 (mean macro-F1 73.8&ndash;75.6).</p>
     </div>
   </div>
 </section>
@@ -413,8 +428,11 @@
   <div class="container">
     <div class="sec-head"><span class="sec-kicker">Representations</span><h2 class="title is-3">Better representations, not just a better head</h2></div>
     <div class="fig-card">
-      <img class="w-70" src="static/images/umap_viz.png" alt="UMAP of frozen penultimate embeddings on Segerstolpe for Vanilla, Recursive, MoR, and bioMoR">
-      <p class="description">UMAP visualization of frozen penultimate per-cell embeddings on Segerstolpe for Vanilla, Recursive, MoR, and bioMoR, colored by cell type. Probe accuracy comes from freezing each trained model and fitting a logistic-regression classifier on the training cells. bioMoR forms cleaner cell-type groups and the linear probe performs best on its embeddings (<b>0.92</b> linear-probe accuracy), indicating that the gains come from the learned representation rather than the final prediction layer alone.</p>
+      <div class="ix" id="ix-umap"></div>
+      <p class="description">UMAP visualization of frozen penultimate per-cell embeddings on Segerstolpe for Vanilla, Recursive, MoR, and bioMoR, colored by cell type. Pick a color to follow one cell type across the four models, or select a map to enlarge it. Probe accuracy comes from freezing each trained model and fitting a logistic-regression classifier on the training cells. bioMoR forms cleaner cell-type groups and the linear probe performs best on its embeddings (<b>0.92</b> linear-probe accuracy), indicating that the gains come from the learned representation rather than the final prediction layer alone.</p>
+      <details class="paper-fig"><summary>Show the paper's Figure 3</summary>
+        <img class="w-70" loading="lazy" src="static/images/figures/umap_viz.png" alt="UMAP of frozen penultimate embeddings on Segerstolpe for Vanilla, Recursive, MoR, and bioMoR">
+      </details>
     </div>
     <div class="takeaway"><span class="icon"><i class="fas fa-lightbulb"></i></span><span>A linear probe on frozen bioMoR embeddings reaches 0.92 accuracy, the best of the four models.</span></div>
   </div>
@@ -423,8 +441,11 @@
   <div class="container">
     <div class="sec-head"><span class="sec-kicker">Interpretability</span><h2 class="title is-3">Which pathways get the deepest computation?</h2></div>
     <div class="fig-card">
-      <img class="w-100" src="static/images/case_study.png" alt="Biological case study: pathway tokens kept for further recursion versus frozen tokens">
-      <p class="description">On PAN-2M &mdash; localized versus metastatic cancer, one token per named Reactome pathway &mdash; the router scores active tokens at each recursion; the top 75% continue (green) and the remaining 25% stop and keep their current representations (yellow). The pathways reaching the greatest depth include <b>Wnt signaling</b>, <b>epithelial-to-mesenchymal transition (EMT)</b>, and <b>PI3K&ndash;Akt signaling</b> &mdash; all independently linked in the literature to colonization of distant organs, invasiveness, and outgrowth of micrometastases. Because tokens carry pathway names, the depth assignment is directly readable. This agreement with published studies is encouraging, but it does not establish a causal relationship.</p>
+      <div class="ix" id="ix-case"></div>
+      <p class="description">On PAN-2M &mdash; localized versus metastatic cancer, one token per named Reactome pathway &mdash; the router scores active tokens at each recursion; the top 75% continue (green) and the remaining 25% stop and keep their current representations (gold). The pathways listed are examples from the paper. The pathways reaching the greatest depth include <b>Wnt signaling</b>, <b>epithelial-to-mesenchymal transition (EMT)</b>, and <b>PI3K&ndash;Akt signaling</b> &mdash; all independently linked in the literature to colonization of distant organs, invasiveness, and outgrowth of micrometastases. Because tokens carry pathway names, the depth assignment is directly readable. This agreement with published studies is encouraging, but it does not establish a causal relationship.</p>
+      <details class="paper-fig"><summary>Show the paper's Figure 7</summary>
+        <img class="w-100" loading="lazy" src="static/images/figures/case_study.png" alt="Biological case study: pathway tokens kept for further recursion versus frozen tokens">
+      </details>
     </div>
     <div class="takeaway"><span class="icon"><i class="fas fa-lightbulb"></i></span><span>Wnt, EMT and PI3K&ndash;Akt pathways get the most recursion on the metastasis task.</span></div>
   </div>
@@ -467,7 +488,7 @@
 <section class="section" id="Funding">
   <div class="container">
     <div class="funding-card">
-      <a class="nsf-logo" href="https://www.nsf.gov/" target="_blank" rel="noopener"><img src="static/images/nsf_logo.png" width="76" height="76" alt="U.S. National Science Foundation logo"></a>
+      <a class="nsf-logo" href="https://www.nsf.gov/" target="_blank" rel="noopener"><img src="static/images/logos/nsf_logo.png" width="76" height="76" alt="U.S. National Science Foundation logo"></a>
       <div>
         <div class="main">This project is funded by the <b>Iowa State University D4 NRT Fellowship</b>.</div>
         <p class="nsf">This work is partially supported by the National Science Foundation under Grant No. 2152117. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.</p>
@@ -478,16 +499,10 @@
 
 <footer class="footer">
   <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content has-text-centered">
-          <p>
-            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-        </div>
-      </div>
+    <div class="content license-note">
+      <p><b>Paper and figures.</b> &copy; 2026, Association for the Advancement of Artificial Intelligence (<a href="https://www.aaai.org" target="_blank" rel="noopener">www.aaai.org</a>). All rights reserved. The authors post them here on their own project page, under the author rights in the AAAI copyright form. The <a href="https://arxiv.org/abs/2608.06727" target="_blank" rel="noopener">arXiv preprint</a> is available under CC BY 4.0. For any other reuse, please <a href="https://aaai.org/aaai-publications/request-to-reproduce-copyrighted-materials/" target="_blank" rel="noopener">ask AAAI</a>.</p>
+      <p><b>Website source.</b> The page's code, layout and styling are licensed under <a rel="license noopener" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>. They build on the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a> and <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a>; please keep that credit and link back to this page. The <a href="https://github.com/Efficient-bioMoR/efficient-biomor.github.io/blob/main/NOTICE.md" target="_blank" rel="noopener">notice</a> lists what each license covers.</p>
+      <p>AAAI and NSF names and logos belong to their owners and do not imply endorsement.</p>
     </div>
   </div>
 </footer>

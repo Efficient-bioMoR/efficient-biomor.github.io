@@ -310,3 +310,7 @@ table.res u { text-decoration-color: var(--teal); text-decoration-thickness: 2px
 .funding-card .nsf-logo { flex: 0 0 76px; display: block; }
 .funding-card .nsf-logo img { width: 76px; height: 76px; display: block; }
 @media (max-width: 768px) { .funding-card { align-items: flex-start; } }
+
+/* ---------- license text in the footer ---------- */
+.footer .license-note { max-width: 760px; margin: 0 auto; line-height: 1.65; }
+.footer .license-note p { margin-bottom: .7rem; }

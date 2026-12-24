@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: If you use this work, please cite the paper.
+title: "bioMoR: Biology-Guided Mixture-of-Recursions for Effective Genomic Learning"
+url: "https://efficient-biomor.github.io/"
+authors: &authors
+  - {family-names: Howlader, given-names: Koushik}
+  - {family-names: Roy, given-names: Tirtho}
+  - {family-names: Islam, given-names: Md Tauhidul}
+  - {family-names: Le, given-names: Wei}
+preferred-citation:
+  type: conference-paper
+  title: "bioMoR: Biology-Guided Mixture-of-Recursions for Effective Genomic Learning"
+  authors: *authors
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI-27)"
+  year: 2027
+  url: "https://arxiv.org/abs/2608.06727"
